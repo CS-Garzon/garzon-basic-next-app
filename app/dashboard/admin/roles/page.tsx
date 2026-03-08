@@ -18,7 +18,7 @@ export default function Page() {
     const { data: session, isPending } = useSession();
     const router = useRouter();
     const [roles, setRoles] = useState<Role[]>([]);
-    const [loadingRoles, setLoadingRoles] = useState(true);
+    const [loadingRoles, setLoadingRoles] = useState(true); 
     const [searchQuery, setSearchQuery] = useState("");
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [roleToDelete, setRoleToDelete] = useState<Role | null>(null);
@@ -125,8 +125,8 @@ export default function Page() {
           </button>
         </div>
 
-        <div className="flex gap-2">
-            <ButtonGuardWrapper requiredRoles={["ADMINISTRATOR", "USERS_CANDOWNLOADROLES"]}>
+       <div className="flex gap-2">
+            <ButtonGuardWrapper requiredRoles={["ADMINISTRATOR", "ROLES_CANDOWNLOADEXCEL"]}>
                 <button
                     onClick={handleDownloadExcel}
                     className="rounded-md bg-green-600 px-5 py-2 text-sm font-semibold text-white hover:bg-green-700 transition-colors shadow-sm whitespace-nowrap"
@@ -134,7 +134,7 @@ export default function Page() {
                     Download Excel
                 </button>
             </ButtonGuardWrapper>
-            <ButtonGuardWrapper requiredRoles={["ADMINISTRATOR", "USERS_CANPRINTROLES"]}>
+            <ButtonGuardWrapper requiredRoles={["ADMINISTRATOR", "ROLES_CANDOWNLOADPDF"]}>
                 <DownloadRolesPdf roles={filteredRoles} searchQuery={searchQuery} />
             </ButtonGuardWrapper>
         </div>
